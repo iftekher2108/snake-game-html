@@ -1,0 +1,135 @@
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #1a237e; /* Deep Indigo Background */
+    color: white;
+    padding: 30px 10px;
+}
+
+h1 {
+    color: #ffeb3b; /* Bright Yellow Title */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    margin-bottom: 10px;
+}
+
+/* Scoreboard Styling */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    width: 400px; /* Match board width */
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    background-color: #3949ab; /* Lighter Indigo Panel */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.score-board span {
+    font-size: 1.8em;
+    color: #4caf50; /* Green Score Text */
+    font-weight: bold;
+}
+
+/* Game Board Grid Styling */
+#game-board {
+    display: grid;
+    width: 400px; /* Fixed width for consistency */
+    height: 400px; /* Fixed height, keeping it square */
+    border: 8px solid #3f51b5; /* Stronger Border */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.tile {
+    width: 100%; 
+    height: 100%;
+    box-sizing: border-box;
+    /* Ensure tiles look perfect in the grid */
+    transition: background-color 0.1s; 
+}
+
+/* Snake styling */
+.snake {
+    background-color: #4caf50; /* Bright Green snake */
+    border-radius: 5px;
+    box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Food styling (Fruit) */
+.food {
+    background-color: #ff8a80; /* Light Red/Orange Fruit */
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 138, 128, 0.9);
+}
+
+/* Special Fruit (The Big Bonus) - Now more prominent */
+.special {
+    background-color: #ffc107; /* Bright Amber/Yellow */
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(255, 193, 7, 1), inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(0.98); opacity: 0.9; }
+    to { transform: scale(1.05); opacity: 1; }
+}
+
+
+/* Button Styling (Unified style for Start/Restart) */
+#game-control button {
+    padding: 12px 40px;
+    font-size: 1.3em;
+    background-color: #673ab7; /* Purple CTA Button */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.3s;
+    box-shadow: 0 5px #4b2c9a; /* Adds depth effect */
+}
+
+#game-control button:hover {
+    background-color: #7e57c2; 
+    transform: translateY(-2px);
+    box-shadow: 0 7px #4b2c9a;
+}
+
+#game-control button:active {
+     transform: translateY(3px);
+     box-shadow: none; /* Simulates the press */
+}
+
+/* Utility class for hiding elements */
+.hidden {
+    display: none !important;
+}
+
+/* Game Over Overlay/Styling - Clearer message */
+.game-over-message h2 {
+    color: #ff5252; /* Reddish failure color */
+    margin-bottom: 10px;
+}
+
+.game-over-message p {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+}
+
+/* --- Media Query for Smaller Screens (Optional but good practice) --- */
+@media (max-width: 600px) {
+    .score-board {
+        flex-direction: column;
+        padding: 10px;
+    }
+    #game-board {
+        width: 95vw;
+        height: 95vw;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+}
+
